@@ -8,7 +8,7 @@
   }
 
   body {
-    @apply bg-[#09090b] text-gray-300 antialiased;
+    @apply bg-black text-gray-300 antialiased font-sans;
   }
 
   ::-webkit-scrollbar {
@@ -43,6 +43,162 @@
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── Animated background ── */
+
+@keyframes floatOrb1 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(60px, -40px) scale(1.15);
+  }
+  66% {
+    transform: translate(-30px, 50px) scale(0.9);
+  }
+}
+
+@keyframes floatOrb2 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(-50px, 30px) scale(1.1);
+  }
+  66% {
+    transform: translate(40px, -60px) scale(0.85);
+  }
+}
+
+@keyframes floatOrb3 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(30px, 40px) scale(1.05);
+  }
+}
+
+.bg-orb {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-orb::before {
+  content: "";
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(6, 182, 212, 0.08) 0%,
+    transparent 65%
+  );
+  top: -10%;
+  left: -5%;
+  animation: floatOrb1 25s ease-in-out infinite;
+}
+
+.bg-orb::after {
+  content: "";
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(139, 92, 246, 0.06) 0%,
+    transparent 65%
+  );
+  bottom: -10%;
+  right: -5%;
+  animation: floatOrb2 30s ease-in-out infinite;
+}
+
+.bg-orb .orb-3 {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(34, 211, 238, 0.04) 0%,
+    transparent 60%
+  );
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: floatOrb3 20s ease-in-out infinite;
+}
+
+/* ── Page animated background ── */
+
+.page-sphere {
+  position: fixed;
+  z-index: -2;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(500px);
+}
+
+.page-sphere-1 {
+  width: 1000px;
+  height: 1000px;
+  background: radial-gradient(circle at 30% 30%, rgba(8, 40, 80, 0.09) 0%, transparent 60%);
+  top: -25%;
+  left: -20%;
+  animation: sphereDrift1 30s ease-in-out infinite;
+}
+
+.page-sphere-2 {
+  width: 900px;
+  height: 900px;
+  background: radial-gradient(circle at 70% 60%, rgba(15, 25, 60, 0.08) 0%, transparent 60%);
+  bottom: -25%;
+  right: -15%;
+  animation: sphereDrift2 35s ease-in-out infinite;
+}
+
+.page-sphere-3 {
+  width: 850px;
+  height: 850px;
+  background: radial-gradient(circle at 50% 50%, rgba(5, 50, 90, 0.07) 0%, transparent 60%);
+  top: 15%;
+  left: 45%;
+  animation: sphereDrift1 28s ease-in-out infinite reverse;
+}
+
+.page-sphere-4 {
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle at 50% 50%, rgba(12, 20, 55, 0.06) 0%, transparent 60%);
+  top: 55%;
+  left: -10%;
+  animation: sphereDrift2 32s ease-in-out infinite reverse;
+}
+
+@keyframes sphereDrift1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(50px, -35px) scale(1.06); }
+  66% { transform: translate(-25px, 25px) scale(0.94); }
+}
+
+@keyframes sphereDrift2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-40px, 30px) scale(1.05); }
+  66% { transform: translate(30px, -40px) scale(0.92); }
 }
